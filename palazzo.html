@@ -1,0 +1,2228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#651f36">
+
+    <title>Palazzo Collection | New Look Suits & Sarees</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+
+    <style>
+
+        /* PALAZZO PAGE COLOURS */
+
+        .pl-page {
+            --pl-wine: #651f36;
+            --pl-dark-wine: #451124;
+            --pl-gold: #b79560;
+            --pl-light-gold: #efd3a4;
+            --pl-ivory: #f9f5ee;
+            --pl-white: #ffffff;
+            --pl-text: #292222;
+            --pl-muted: #80736e;
+            --pl-whatsapp: #198754;
+
+            background: var(--pl-ivory);
+            color: var(--pl-text);
+            font-family: 'Jost', sans-serif;
+        }
+
+        /* ROYAL LANDING PAGE */
+
+        .pl-heading {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            background:
+                radial-gradient(
+                    ellipse at top,
+                    #873d52,
+                    transparent 75%
+                ),
+                var(--pl-dark-wine);
+            color: var(--pl-light-gold);
+        }
+
+        .pl-heading::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(
+                    45deg,
+                    transparent 0,
+                    transparent 32px,
+                    #b7956010 32px,
+                    #b7956010 33px
+                );
+            pointer-events: none;
+        }
+
+        .pl-heading-frame {
+            position: relative;
+            padding: 35px 20px;
+            border: 1px solid #b7956099;
+            outline: 1px solid #b7956044;
+            outline-offset: -7px;
+        }
+
+        .pl-heading-eyebrow {
+            font-size: 11px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--pl-light-gold);
+        }
+
+        .pl-crown {
+            color: var(--pl-gold);
+            font-size: 30px;
+            margin: 15px 0 8px;
+        }
+
+        .pl-heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(45px, 7vw, 100px);
+            font-weight: 500;
+            line-height: 1.1;
+            color: #fff1d7;
+        }
+
+        .pl-heading h1 em {
+            font-weight: 400;
+            color: #e7c58d;
+        }
+
+        .pl-divider {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin: 17px auto;
+            color: var(--pl-gold);
+        }
+
+        .pl-divider::before,
+        .pl-divider::after {
+            content: "";
+            height: 1px;
+            width: 65px;
+            background: var(--pl-gold);
+        }
+
+        .pl-divider i {
+            font-size: 9px;
+        }
+
+        .pl-heading p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #f0dfcc;
+        }
+
+        .pl-heading-tagline {
+            display: block;
+            margin-top: 17px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* ANIMATED 30% DISCOUNT BANNER */
+
+        .pl-offer-banner {
+            position: relative;
+            overflow: hidden;
+            padding: 14px 0;
+            background: linear-gradient(
+                90deg,
+                #b79560,
+                #efd3a4,
+                #b79560
+            );
+            border-top: 1px solid #a7834b;
+            border-bottom: 1px solid #a7834b;
+        }
+
+        .pl-offer-track {
+            display: flex;
+            width: max-content;
+            -webkit-animation: plOfferScroll 20s linear infinite;
+            animation: plOfferScroll 20s linear infinite;
+            will-change: transform;
+        }
+
+        .pl-offer-group {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .pl-offer-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 0 35px;
+            white-space: nowrap;
+            color: var(--pl-dark-wine);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .pl-offer-item i {
+            font-size: 10px;
+        }
+
+        @-webkit-keyframes plOfferScroll {
+            from {
+                -webkit-transform: translate3d(0, 0, 0);
+                transform: translate3d(0, 0, 0);
+            }
+
+            to {
+                -webkit-transform: translate3d(-50%, 0, 0);
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+
+        @keyframes plOfferScroll {
+            from {
+                transform: translate3d(0, 0, 0);
+            }
+
+            to {
+                transform: translate3d(-50%, 0, 0);
+            }
+        }
+
+        .pl-offer-banner.paused .pl-offer-track {
+            -webkit-animation-play-state: paused;
+            animation-play-state: paused;
+        }
+
+        @media (hover: hover) {
+            .pl-offer-banner:hover .pl-offer-track {
+                -webkit-animation-play-state: paused;
+                animation-play-state: paused;
+            }
+        }
+
+        .pl-offer-pause {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 42px;
+            border: none;
+            border-left: 1px solid var(--pl-gold);
+            background: #e7cc9e;
+            color: var(--pl-dark-wine);
+            cursor: pointer;
+        }
+
+        /* BREADCRUMB */
+
+        .pl-breadcrumb {
+            max-width: 1500px;
+            margin: auto;
+            padding: 20px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            color: var(--pl-muted);
+            font-size: 12px;
+        }
+
+        .pl-breadcrumb a {
+            color: var(--pl-wine);
+            text-decoration: none;
+        }
+
+        .pl-breadcrumb i {
+            font-size: 9px;
+            color: var(--pl-gold);
+        }
+
+        /* COLLECTION SECTION */
+
+        .pl-products-section {
+            max-width: 1500px;
+            margin: auto;
+            padding: 20px 4% 60px;
+        }
+
+        .pl-section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .pl-eyebrow {
+            font-size: 11px;
+            color: var(--pl-gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .pl-section-heading h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(35px, 5vw, 60px);
+            font-weight: 600;
+            color: var(--pl-wine);
+            margin-top: 8px;
+        }
+
+        .pl-section-heading p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--pl-muted);
+        }
+
+        .pl-product-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid #b7956040;
+            font-size: 13px;
+            color: var(--pl-muted);
+        }
+
+        .pl-product-toolbar strong {
+            color: var(--pl-wine);
+            font-weight: 500;
+        }
+
+        /* ALL 15 PRODUCT CARDS */
+
+        .pl-product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .pl-product-card {
+            min-width: 0;
+            overflow: hidden;
+            background: var(--pl-white);
+            border: 1px solid #b7956040;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #4511240a;
+            transition:
+                transform 0.35s,
+                box-shadow 0.35s;
+        }
+
+        .pl-product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px #4511241a;
+        }
+
+        /* PRODUCT IMAGE AREA */
+
+        .pl-product-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            overflow: hidden;
+            background-color: #eee6dc;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .pl-product-image.has-image {
+            cursor: zoom-in;
+        }
+
+        /* SALE AND DISCOUNT BADGES */
+
+        .pl-sale-badge {
+            position: absolute;
+            top: 12px;
+            left: 10px;
+            padding: 6px 11px;
+            background: var(--pl-wine);
+            color: var(--pl-white);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            border-radius: 3px;
+        }
+
+        .pl-discount-badge {
+            position: absolute;
+            top: 12px;
+            right: 10px;
+            padding: 6px 10px;
+            background: var(--pl-light-gold);
+            color: var(--pl-dark-wine);
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 3px;
+        }
+
+        .pl-zoom-button {
+            display: none;
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 1px solid var(--pl-gold);
+            background: #ffffffed;
+            color: var(--pl-wine);
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pl-product-image.has-image .pl-zoom-button {
+            display: flex;
+        }
+
+        /* PRODUCT DETAILS */
+
+        .pl-product-details {
+            padding: 18px 16px;
+        }
+
+        .pl-product-code {
+            display: block;
+            font-size: 10px;
+            color: var(--pl-muted);
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .pl-product-name {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--pl-wine);
+            font-size: 25px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .pl-price-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .pl-current-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--pl-wine);
+        }
+
+        .pl-old-price {
+            font-size: 13px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        /* WHATSAPP BUY BUTTON */
+
+        .pl-buy-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 8px;
+            background: var(--pl-whatsapp);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .pl-buy-button:hover {
+            background: #126b40;
+            color: #fff;
+        }
+
+        .pl-buy-button i {
+            font-size: 17px;
+        }
+
+        /* CUSTOMER ASSISTANCE */
+
+        .pl-assistance {
+            margin: 0 4% 60px;
+            padding: 45px 20px;
+            background: #f0e6d7;
+            border: 1px solid #b7956060;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .pl-assistance h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(30px, 4vw, 48px);
+            color: var(--pl-wine);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .pl-assistance p {
+            color: var(--pl-muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .pl-assistance-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 25px;
+            border-radius: 6px;
+            background: var(--pl-whatsapp);
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .pl-assistance-button:hover {
+            background: #126b40;
+            color: #fff;
+        }
+
+        /* FULL SCREEN IMAGE PREVIEW */
+
+        .pl-modal {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99999;
+            background: rgba(0, 0, 0, 0.96);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .pl-modal.active {
+            display: flex;
+        }
+
+        .pl-modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            color: #fff;
+            background: #171717;
+            z-index: 2;
+        }
+
+        .pl-modal-title {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .pl-modal-close {
+            border: none;
+            background: transparent;
+            color: #fff;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .pl-modal-image-area {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            touch-action: none;
+            position: relative;
+            cursor: grab;
+        }
+
+        .pl-modal-image-area:active {
+            cursor: grabbing;
+        }
+
+        .pl-modal-image {
+            display: block;
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+            transform-origin: center;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .pl-modal-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px;
+            background: #171717;
+            color: #fff;
+        }
+
+        .pl-modal-controls button {
+            width: 40px;
+            height: 40px;
+            background: #303030;
+            color: #fff;
+            border: 1px solid #666;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .pl-zoom-level {
+            min-width: 50px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        .pl-footer {
+            background: var(--pl-dark-wine);
+            color: #f0dfcc;
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .pl-footer h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 35px;
+            color: var(--pl-light-gold);
+            margin-bottom: 10px;
+        }
+
+        .pl-footer p {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .pl-footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 22px 0;
+        }
+
+        .pl-footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid var(--pl-gold);
+            color: var(--pl-light-gold);
+            font-size: 19px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .pl-footer-social a:hover {
+            background: var(--pl-gold);
+            color: var(--pl-dark-wine);
+        }
+
+        .pl-copyright {
+            border-top: 1px solid #b7956040;
+            padding-top: 20px;
+            margin-top: 25px;
+            font-size: 11px;
+        }
+
+        /* FLOATING WHATSAPP BUTTON */
+
+        .pl-floating-whatsapp {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #25d366;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+            text-decoration: none;
+            z-index: 1000;
+            box-shadow: 0 5px 18px #0003;
+        }
+
+        .pl-floating-whatsapp:hover {
+            color: #fff;
+            background: #1ebe5d;
+        }
+
+        /* TABLET VIEW */
+
+        @media (max-width: 1050px) {
+            .pl-product-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 18px;
+            }
+        }
+
+        /* MOBILE VIEW */
+
+        @media (max-width: 768px) {
+
+            .pl-heading {
+                padding: 12px;
+            }
+
+            .pl-heading-frame {
+                padding: 30px 12px;
+            }
+
+            .pl-heading-eyebrow {
+                font-size: 9px;
+                letter-spacing: 3px;
+            }
+
+            .pl-heading h1 {
+                font-size: 48px;
+            }
+
+            .pl-heading p {
+                font-size: 12px;
+            }
+
+            .pl-heading-tagline {
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            .pl-crown {
+                font-size: 25px;
+            }
+
+            .pl-offer-banner {
+                padding: 12px 0;
+            }
+
+            .pl-offer-item {
+                font-size: 11px;
+                letter-spacing: 1px;
+                padding: 0 25px;
+                gap: 12px;
+            }
+
+            .pl-products-section {
+                padding: 15px 3% 40px;
+            }
+
+            .pl-product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .pl-product-card {
+                border-radius: 8px;
+            }
+
+            .pl-product-details {
+                padding: 12px 9px;
+            }
+
+            .pl-product-code {
+                font-size: 9px;
+                letter-spacing: 0.5px;
+            }
+
+            .pl-product-name {
+                font-size: 20px;
+                margin-bottom: 8px;
+            }
+
+            .pl-current-price {
+                font-size: 17px;
+            }
+
+            .pl-old-price {
+                font-size: 11px;
+            }
+
+            .pl-price-row {
+                gap: 6px;
+                margin-bottom: 12px;
+            }
+
+            .pl-buy-button {
+                font-size: 10px;
+                gap: 5px;
+                padding: 11px 4px;
+            }
+
+            .pl-buy-button i {
+                font-size: 14px;
+            }
+
+            .pl-sale-badge {
+                font-size: 8px;
+                padding: 5px 7px;
+                top: 8px;
+                left: 6px;
+            }
+
+            .pl-discount-badge {
+                font-size: 9px;
+                padding: 5px 7px;
+                top: 8px;
+                right: 6px;
+            }
+
+            .pl-zoom-button {
+                width: 30px;
+                height: 30px;
+                bottom: 8px;
+                right: 8px;
+            }
+
+            .pl-section-heading h2 {
+                font-size: 37px;
+            }
+
+            .pl-section-heading p {
+                font-size: 12px;
+            }
+
+            .pl-assistance {
+                padding: 30px 15px;
+                margin-bottom: 35px;
+            }
+
+            .pl-floating-whatsapp {
+                width: 48px;
+                height: 48px;
+                font-size: 25px;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pl-offer-track {
+                -webkit-animation: none;
+                animation: none;
+            }
+
+            .pl-product-card {
+                transition: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body class="pl-page">
+
+    <!-- WEBSITE NAVIGATION -->
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="./index.html" class="logo">
+                <span>NEW LOOK</span>
+                <small>SUITS & SAREES</small>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation"
+                    type="button">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="./index.html">Home</a>
+                </li>
+
+                <li>
+                    <a href="./index.html#collections">Collections</a>
+                </li>
+
+                <li>
+                    <a href="./index.html#about">About Us</a>
+                </li>
+
+                <li>
+                    <a href="./index.html#contact">Contact Us</a>
+                </li>
+
+                <li>
+                    <a href="./shopdetails.html">
+                        Shop Details & Location
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <main>
+
+        <!-- ROYAL PALAZZO HEADING -->
+
+        <section class="pl-heading">
+
+            <div class="pl-heading-frame">
+
+                <span class="pl-heading-eyebrow">
+                    New Look Suits & Sarees
+                </span>
+
+                <div class="pl-crown">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+
+                <h1>
+                    Palazzo <em>Collection</em>
+                </h1>
+
+                <div class="pl-divider">
+                    <i class="fa-solid fa-diamond"></i>
+                </div>
+
+                <p>
+                    Discover our exclusive collection of elegant
+                    Palazzo outfits, beautifully crafted for
+                    weddings, celebrations and special occasions.
+                </p>
+
+                <span class="pl-heading-tagline">
+                    Elegance • Comfort • Luxury
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- ANIMATED DISCOUNT BANNER -->
+
+        <section class="pl-offer-banner" id="plOfferBanner">
+
+            <div class="pl-offer-track" id="plOfferTrack"></div>
+
+            <button class="pl-offer-pause"
+                    id="plOfferPause"
+                    type="button"
+                    aria-label="Pause offer animation"
+                    aria-pressed="false">
+
+                <i class="fa-solid fa-pause"></i>
+
+            </button>
+
+        </section>
+
+        <!-- BREADCRUMB -->
+
+        <div class="pl-breadcrumb">
+
+            <a href="./index.html">Home</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <a href="./index.html#collections">Collections</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <span>Palazzo</span>
+
+        </div>
+
+        <!-- PALAZZO PRODUCTS -->
+
+        <section class="pl-products-section">
+
+            <div class="pl-section-heading">
+
+                <span class="pl-eyebrow">
+                    The Exclusive Edit
+                </span>
+
+                <h2>Explore Our Palazzo Collection</h2>
+
+                <div class="pl-divider">
+                    <i class="fa-solid fa-diamond"></i>
+                </div>
+
+                <p>
+                    Discover beautiful designs, exquisite embroidery
+                    and timeless elegance.
+                </p>
+
+            </div>
+
+            <div class="pl-product-toolbar">
+
+                <span id="plProductCount">
+                    Showing 15 Products
+                </span>
+
+                <strong>Flat 30% OFF</strong>
+
+            </div>
+
+            <!-- ALL 15 CARDS GENERATED HERE -->
+
+            <div class="pl-product-grid" id="plProductGrid"></div>
+
+        </section>
+
+        <!-- CUSTOMER ASSISTANCE -->
+
+        <section class="pl-assistance">
+
+            <span class="pl-eyebrow">
+                Personal Shopping Assistance
+            </span>
+
+            <h2>Find Your Perfect Palazzo</h2>
+
+            <p>
+                Need help choosing your Palazzo outfit?
+                <br>
+                Contact our team for availability,
+                fabric details and personalised assistance.
+            </p>
+
+            <a href="https://wa.me/918919121770"
+               id="plAssistanceWhatsApp"
+               class="pl-assistance-button"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+                Chat With Us
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="pl-footer">
+
+        <h2>New Look Suits & Sarees</h2>
+
+        <p>
+            Your destination for timeless elegance
+            and exclusive ethnic fashion.
+        </p>
+
+        <p>Hyderabad, Telangana, India</p>
+
+        <div class="pl-footer-social">
+
+            <a href="https://www.instagram.com/new_look_suit_and_sarees/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+
+                <i class="fa-brands fa-instagram"></i>
+
+            </a>
+
+            <a href="https://wa.me/918919121770"
+               id="plFooterWhatsApp"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="WhatsApp">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+            </a>
+
+            <a href="tel:+918919121770"
+               aria-label="Call our store">
+
+                <i class="fa-solid fa-phone"></i>
+
+            </a>
+
+        </div>
+
+        <div class="pl-copyright">
+
+            &copy; <span id="plYear"></span>
+            New Look Suits & Sarees.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+
+    <a href="https://wa.me/918919121770"
+       id="plFloatingWhatsApp"
+       class="pl-floating-whatsapp"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+
+        <i class="fa-brands fa-whatsapp"></i>
+
+    </a>
+
+    <!-- FULL SCREEN IMAGE PREVIEW -->
+
+    <div class="pl-modal"
+         id="plImageModal"
+         role="dialog"
+         aria-modal="true"
+         aria-hidden="true"
+         aria-labelledby="plModalTitle">
+
+        <div class="pl-modal-top">
+
+            <span class="pl-modal-title" id="plModalTitle">
+                Product Preview
+            </span>
+
+            <button class="pl-modal-close"
+                    id="plModalClose"
+                    type="button"
+                    aria-label="Close image">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="pl-modal-image-area" id="plModalImageArea">
+
+            <img class="pl-modal-image"
+                 id="plModalImage"
+                 alt="Palazzo product preview"
+                 draggable="false">
+
+        </div>
+
+        <div class="pl-modal-controls">
+
+            <button id="plZoomOut"
+                    type="button"
+                    aria-label="Zoom out">
+
+                <i class="fa-solid fa-minus"></i>
+
+            </button>
+
+            <span class="pl-zoom-level" id="plZoomLevel">
+                100%
+            </span>
+
+            <button id="plZoomIn"
+                    type="button"
+                    aria-label="Zoom in">
+
+                <i class="fa-solid fa-plus"></i>
+
+            </button>
+
+            <button id="plZoomReset"
+                    type="button"
+                    aria-label="Reset zoom">
+
+                <i class="fa-solid fa-rotate-left"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        (function () {
+
+            const WHATSAPP_NUMBER = "918919121770";
+
+            const DISCOUNT = 30;
+
+            const SALE_OFFER =
+                "FLAT 30% OFF ON PALAZZO COLLECTION";
+
+
+            /* ==========================================
+               ALL 15 PALAZZO PRODUCTS
+               CHANGE PRICES AND IMAGES HERE
+            ========================================== */
+
+            const products = [
+
+                {
+                    id: 1,
+                    code: "NL-PL001",
+                    name: "Palazzo 01",
+                    oldPrice: 5000,
+                    image: "image60.webp"
+                },
+
+                {
+                    id: 2,
+                    code: "NL-PL002",
+                    name: "Palazzo 02",
+                    oldPrice: 6000,
+                    image: "image61.webp"
+                },
+
+                {
+                    id: 3,
+                    code: "NL-PL003",
+                    name: "Palazzo 03",
+                    oldPrice: 7500,
+                    image: "image62.webp"
+                },
+
+                {
+                    id: 4,
+                    code: "NL-PL004",
+                    name: "Palazzo 04",
+                    oldPrice: 4500,
+                    image: "image63.webp"
+                },
+
+                {
+                    id: 5,
+                    code: "NL-PL005",
+                    name: "Palazzo 05",
+                    oldPrice: 8000,
+                    image: "image64.webp"
+                },
+
+                {
+                    id: 6,
+                    code: "NL-PL006",
+                    name: "Palazzo 06",
+                    oldPrice: 5500,
+                    image: "image65.webp"
+                },
+
+                {
+                    id: 7,
+                    code: "NL-PL007",
+                    name: "Palazzo 07",
+                    oldPrice: 6500,
+                    image: "image66.webp"
+                },
+
+                {
+                    id: 8,
+                    code: "NL-PL008",
+                    name: "Palazzo 08",
+                    oldPrice: 9000,
+                    image: "image67.webp"
+                },
+
+                {
+                    id: 9,
+                    code: "NL-PL009",
+                    name: "Palazzo 09",
+                    oldPrice: 10000,
+                    image: "image68.webp"
+                },
+
+                {
+                    id: 10,
+                    code: "NL-PL010",
+                    name: "Palazzo 10",
+                    oldPrice: 7000,
+                    image: "image69.webp"
+                },
+
+                {
+                    id: 11,
+                    code: "NL-PL011",
+                    name: "Palazzo 11",
+                    oldPrice: 8500,
+                    image: "image70.webp"
+                },
+
+                {
+                    id: 12,
+                    code: "NL-PL012",
+                    name: "Palazzo 12",
+                    oldPrice: 4000,
+                    image: "image71.webp"
+                },
+
+                {
+                    id: 13,
+                    code: "NL-PL013",
+                    name: "Palazzo 13",
+                    oldPrice: 12000,
+                    image: "image72.webp"
+                },
+
+                {
+                    id: 14,
+                    code: "NL-PL014",
+                    name: "Palazzo 14",
+                    oldPrice: 9500,
+                    image: "image73.webp"
+                },
+
+                {
+                    id: 15,
+                    code: "NL-PL015",
+                    name: "Palazzo 15",
+                    oldPrice: 11000,
+                    image: "image74.webp"
+                }
+
+            ];
+
+
+            /* PRICE FORMATTING */
+
+            function formatPrice(price) {
+
+                return new Intl.NumberFormat("en-IN", {
+
+                    style: "currency",
+
+                    currency: "INR",
+
+                    maximumFractionDigits: 0
+
+                }).format(price);
+
+            }
+
+
+            /* WHATSAPP LINK GENERATOR */
+
+            function whatsappLink(message) {
+
+                return "https://wa.me/" +
+
+                    WHATSAPP_NUMBER +
+
+                    "?text=" +
+
+                    encodeURIComponent(message);
+
+            }
+
+
+            /* IMAGE PREVIEW VARIABLES */
+
+            const modal =
+                document.getElementById("plImageModal");
+
+            const modalImage =
+                document.getElementById("plModalImage");
+
+            const modalTitle =
+                document.getElementById("plModalTitle");
+
+            const modalImageArea =
+                document.getElementById("plModalImageArea");
+
+            const zoomLevel =
+                document.getElementById("plZoomLevel");
+
+            const modalClose =
+                document.getElementById("plModalClose");
+
+            let scale = 1;
+
+            let translateX = 0;
+
+            let translateY = 0;
+
+            let lastX = 0;
+
+            let lastY = 0;
+
+            let previousDistance = 0;
+
+            let previousOverflow = "";
+
+            let previousFocus = null;
+
+            const pointers = new Map();
+
+
+            /* APPLY IMAGE ZOOM */
+
+            function updateTransform() {
+
+                if (scale === 1) {
+
+                    translateX = 0;
+
+                    translateY = 0;
+
+                }
+
+                modalImage.style.transform =
+
+                    `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+
+                zoomLevel.textContent =
+
+                    Math.round(scale * 100) + "%";
+
+            }
+
+
+            /* SET IMAGE ZOOM */
+
+            function setZoom(value) {
+
+                scale = Math.max(
+
+                    1,
+
+                    Math.min(5, value)
+
+                );
+
+                updateTransform();
+
+            }
+
+
+            /* RESET IMAGE ZOOM */
+
+            function resetZoom() {
+
+                scale = 1;
+
+                translateX = 0;
+
+                translateY = 0;
+
+                updateTransform();
+
+            }
+
+
+            /* OPEN FULL SCREEN IMAGE */
+
+            function openImage(src, title) {
+
+                previousFocus = document.activeElement;
+
+                previousOverflow = document.body.style.overflow;
+
+                modalImage.src = src;
+
+                modalImage.alt = title;
+
+                modalTitle.textContent = title;
+
+                resetZoom();
+
+                modal.classList.add("active");
+
+                modal.setAttribute("aria-hidden", "false");
+
+                document.body.style.overflow = "hidden";
+
+                modalClose.focus();
+
+            }
+
+
+            /* CLOSE FULL SCREEN IMAGE */
+
+            function closeImage() {
+
+                modal.classList.remove("active");
+
+                modal.setAttribute("aria-hidden", "true");
+
+                modalImage.removeAttribute("src");
+
+                document.body.style.overflow = previousOverflow;
+
+                pointers.clear();
+
+                previousDistance = 0;
+
+                resetZoom();
+
+                if (previousFocus) {
+
+                    previousFocus.focus();
+
+                }
+
+            }
+
+
+            modalClose.addEventListener("click", closeImage);
+
+
+            /* ZOOM BUTTONS */
+
+            document.getElementById("plZoomIn")
+
+                .addEventListener("click", function () {
+
+                    setZoom(scale + 0.5);
+
+                });
+
+
+            document.getElementById("plZoomOut")
+
+                .addEventListener("click", function () {
+
+                    setZoom(scale - 0.5);
+
+                });
+
+
+            document.getElementById("plZoomReset")
+
+                .addEventListener("click", resetZoom);
+
+
+            /* ESCAPE KEY */
+
+            document.addEventListener("keydown", function (event) {
+
+                if (
+
+                    event.key === "Escape" &&
+
+                    modal.classList.contains("active")
+
+                ) {
+
+                    closeImage();
+
+                }
+
+            });
+
+
+            /* MOUSE WHEEL ZOOM */
+
+            modalImageArea.addEventListener(
+
+                "wheel",
+
+                function (event) {
+
+                    event.preventDefault();
+
+                    if (event.deltaY < 0) {
+
+                        setZoom(scale + 0.2);
+
+                    } else {
+
+                        setZoom(scale - 0.2);
+
+                    }
+
+                },
+
+                { passive: false }
+
+            );
+
+
+            /* DOUBLE CLICK ZOOM */
+
+            modalImageArea.addEventListener(
+
+                "dblclick",
+
+                function () {
+
+                    if (scale > 1) {
+
+                        resetZoom();
+
+                    } else {
+
+                        setZoom(2);
+
+                    }
+
+                }
+
+            );
+
+
+            /* MOBILE PINCH AND DRAG */
+
+            modalImageArea.addEventListener(
+
+                "pointerdown",
+
+                function (event) {
+
+                    pointers.set(event.pointerId, {
+
+                        x: event.clientX,
+
+                        y: event.clientY
+
+                    });
+
+                    modalImageArea.setPointerCapture(
+
+                        event.pointerId
+
+                    );
+
+                    lastX = event.clientX;
+
+                    lastY = event.clientY;
+
+                    if (pointers.size === 2) {
+
+                        const points =
+
+                            Array.from(pointers.values());
+
+                        previousDistance = Math.hypot(
+
+                            points[0].x - points[1].x,
+
+                            points[0].y - points[1].y
+
+                        );
+
+                    }
+
+                }
+
+            );
+
+
+            modalImageArea.addEventListener(
+
+                "pointermove",
+
+                function (event) {
+
+                    if (!pointers.has(event.pointerId)) {
+
+                        return;
+
+                    }
+
+                    pointers.set(event.pointerId, {
+
+                        x: event.clientX,
+
+                        y: event.clientY
+
+                    });
+
+                    if (pointers.size === 2) {
+
+                        const points =
+
+                            Array.from(pointers.values());
+
+                        const distance = Math.hypot(
+
+                            points[0].x - points[1].x,
+
+                            points[0].y - points[1].y
+
+                        );
+
+                        if (previousDistance > 0) {
+
+                            setZoom(
+
+                                scale *
+
+                                distance /
+
+                                previousDistance
+
+                            );
+
+                        }
+
+                        previousDistance = distance;
+
+                    } else if (
+
+                        pointers.size === 1 && scale > 1
+
+                    ) {
+
+                        translateX += event.clientX - lastX;
+
+                        translateY += event.clientY - lastY;
+
+                        updateTransform();
+
+                    }
+
+                    lastX = event.clientX;
+
+                    lastY = event.clientY;
+
+                }
+
+            );
+
+
+            function endPointer(event) {
+
+                pointers.delete(event.pointerId);
+
+                previousDistance = 0;
+
+                if (pointers.size === 1) {
+
+                    const point =
+
+                        Array.from(pointers.values())[0];
+
+                    lastX = point.x;
+
+                    lastY = point.y;
+
+                }
+
+            }
+
+
+            modalImageArea.addEventListener(
+
+                "pointerup",
+
+                endPointer
+
+            );
+
+
+            modalImageArea.addEventListener(
+
+                "pointercancel",
+
+                endPointer
+
+            );
+
+
+            /* GENERATE ALL 15 PRODUCT CARDS */
+
+            const productGrid =
+
+                document.getElementById("plProductGrid");
+
+
+            products.forEach(product => {
+
+
+                /* AUTOMATIC 30% DISCOUNT */
+
+                const salePrice = Math.round(
+
+                    product.oldPrice *
+
+                    (100 - DISCOUNT) / 100
+
+                );
+
+
+                /* =====================================
+                   IMAGE FOLDER PATH
+                   ALL IMAGES DIRECTLY IN IMAGES FOLDER
+                ===================================== */
+
+                const imagePath =
+
+                    "./images/" +
+
+                    product.image;
+
+
+                /* INDIVIDUAL PRODUCT PHOTO LINK */
+
+                const imageUrl = new URL(
+
+                    imagePath,
+
+                    window.location.href
+
+                ).href;
+
+
+                /* PROFESSIONAL WHATSAPP MESSAGE */
+
+                const message =
+
+                    `Hello New Look Suits & Sarees! ✨\n\n` +
+
+                    `I came across your exclusive Palazzo collection and am interested in this beautiful outfit.\n\n` +
+
+                    `*Collection:* Palazzo\n` +
+
+                    `*Product:* ${product.name}\n` +
+
+                    `*Product Code:* ${product.code}\n` +
+
+                    `*Offer Price:* ${formatPrice(salePrice)}\n\n` +
+
+                    `*Product Photo:*\n${imageUrl}\n\n` +
+
+                    `Kindly confirm its availability and share further details regarding the purchase.\n\n` +
+
+                    `Thank you!`;
+
+
+                const card =
+
+                    document.createElement("article");
+
+
+                card.className = "pl-product-card";
+
+
+                card.innerHTML = `
+
+                    <div class="pl-product-image">
+
+                        <span class="pl-sale-badge">
+
+                            SALE
+
+                        </span>
+
+                        <span class="pl-discount-badge">
+
+                            ${DISCOUNT}% OFF
+
+                        </span>
+
+                        <button class="pl-zoom-button"
+                                type="button"
+                                aria-label="Preview product">
+
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="pl-product-details">
+
+                        <span class="pl-product-code">
+
+                            ${product.code}
+
+                        </span>
+
+                        <h3 class="pl-product-name">
+
+                            ${product.name}
+
+                        </h3>
+
+                        <div class="pl-price-row">
+
+                            <span class="pl-current-price">
+
+                                ${formatPrice(salePrice)}
+
+                            </span>
+
+                            <span class="pl-old-price">
+
+                                ${formatPrice(product.oldPrice)}
+
+                            </span>
+
+                        </div>
+
+                        <a class="pl-buy-button"
+                           href="${whatsappLink(message)}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+
+                            Buy via WhatsApp
+
+                        </a>
+
+                    </div>
+
+                `;
+
+
+                productGrid.appendChild(card);
+
+
+                /* META PIXEL CONTACT EVENT */
+
+                card.querySelector(".pl-buy-button")
+
+                    .addEventListener("click", function () {
+
+                        if (typeof fbq === "function") {
+
+                            fbq("track", "Contact", {
+
+                                content_name: product.name,
+
+                                content_ids: [product.code],
+
+                                content_category: "Palazzo",
+
+                                content_type: "product",
+
+                                value: salePrice,
+
+                                currency: "INR"
+
+                            });
+
+                        }
+
+                    });
+
+
+                /* PRODUCT IMAGE AND ZOOM */
+
+                const imageArea =
+
+                    card.querySelector(".pl-product-image");
+
+
+                const zoomButton =
+
+                    card.querySelector(".pl-zoom-button");
+
+
+                const imageCheck = new Image();
+
+
+                imageCheck.onload = function () {
+
+                    imageArea.style.backgroundImage =
+
+                        `url("${imagePath}")`;
+
+
+                    imageArea.classList.add("has-image");
+
+
+                    imageArea.addEventListener(
+
+                        "click",
+
+                        function () {
+
+                            openImage(
+
+                                imagePath,
+
+                                product.name
+
+                            );
+
+                        }
+
+                    );
+
+
+                    zoomButton.addEventListener(
+
+                        "click",
+
+                        function (event) {
+
+                            event.stopPropagation();
+
+                            openImage(
+
+                                imagePath,
+
+                                product.name
+
+                            );
+
+                        }
+
+                    );
+
+                };
+
+
+                imageCheck.onerror = function () {
+
+                    imageArea.style.backgroundImage = "none";
+
+                    console.warn(
+
+                        "Image not found: " + imagePath
+
+                    );
+
+                };
+
+
+                imageCheck.src = imagePath;
+
+            });
+
+
+            /* AUTOMATIC PRODUCT COUNT */
+
+            document.getElementById("plProductCount")
+
+                .textContent =
+
+                    "Showing " +
+
+                    products.length +
+
+                    " Products";
+
+
+            /* ANIMATED 30% DISCOUNT BANNER */
+
+            const offerBanner =
+
+                document.getElementById("plOfferBanner");
+
+
+            const offerTrack =
+
+                document.getElementById("plOfferTrack");
+
+
+            const offerPause =
+
+                document.getElementById("plOfferPause");
+
+
+            const offerMessages = [
+
+                SALE_OFFER,
+
+                "EXCLUSIVE PALAZZO COLLECTION",
+
+                SALE_OFFER
+
+            ];
+
+
+            function createOfferGroup(hidden) {
+
+                const group =
+
+                    document.createElement("div");
+
+
+                group.className = "pl-offer-group";
+
+
+                if (hidden) {
+
+                    group.setAttribute(
+
+                        "aria-hidden",
+
+                        "true"
+
+                    );
+
+                }
+
+
+                offerMessages.forEach(message => {
+
+                    const item =
+
+                        document.createElement("span");
+
+
+                    item.className = "pl-offer-item";
+
+
+                    item.innerHTML =
+
+                        '<i class="fa-solid fa-diamond"></i>';
+
+
+                    item.appendChild(
+
+                        document.createTextNode(message)
+
+                    );
+
+
+                    group.appendChild(item);
+
+                });
+
+
+                return group;
+
+            }
+
+
+            offerTrack.appendChild(
+
+                createOfferGroup(false)
+
+            );
+
+
+            offerTrack.appendChild(
+
+                createOfferGroup(true)
+
+            );
+
+
+            offerPause.addEventListener(
+
+                "click",
+
+                function () {
+
+                    const paused =
+
+                        offerBanner.classList.toggle("paused");
+
+
+                    offerPause.innerHTML = paused
+
+                        ? '<i class="fa-solid fa-play"></i>'
+
+                        : '<i class="fa-solid fa-pause"></i>';
+
+
+                    offerPause.setAttribute(
+
+                        "aria-label",
+
+                        paused
+
+                            ? "Play offer animation"
+
+                            : "Pause offer animation"
+
+                    );
+
+
+                    offerPause.setAttribute(
+
+                        "aria-pressed",
+
+                        String(paused)
+
+                    );
+
+                }
+
+            );
+
+
+            /* GENERAL WHATSAPP BUTTONS */
+
+            const generalMessage =
+
+                "Hello New Look Suits & Sarees! " +
+
+                "I would like to know more about your " +
+
+                "Palazzo collection.";
+
+
+            [
+
+                "plAssistanceWhatsApp",
+
+                "plFooterWhatsApp",
+
+                "plFloatingWhatsApp"
+
+            ].forEach(id => {
+
+                const link =
+
+                    document.getElementById(id);
+
+
+                link.href =
+
+                    whatsappLink(generalMessage);
+
+
+                link.target = "_blank";
+
+
+                link.rel = "noopener noreferrer";
+
+            });
+
+
+            /* AUTOMATIC COPYRIGHT YEAR */
+
+            document.getElementById("plYear")
+
+                .textContent =
+
+                    new Date().getFullYear();
+
+
+        })();
+
+    </script>
+
+</body>
+
+</html>
